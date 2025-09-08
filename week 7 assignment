@@ -1,0 +1,135 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animation & JavaScript Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>JavaScript + CSS Animation Demo</h1>
+
+  <!-- Section 1: Animation Trigger -->
+  <section>
+    <h2>Animate the Box</h2>
+    <div id="animatedBox"></div>
+    <button id="animateBtn">Start Animation</button>
+  </section>
+
+  <!-- Section 2: Function Demo -->
+  <section>
+    <h2>Function with Scope, Parameters, and Return</h2>
+    <input type="number" id="num1" placeholder="Enter first number">
+    <input type="number" id="num2" placeholder="Enter second number">
+    <button id="sumBtn">Calculate Sum</button>
+    <p id="sumResult"></p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+style.css
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: #0077cc;
+}
+
+section {
+  margin: 30px auto;
+  padding: 20px;
+  max-width: 500px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 15px;
+  border: none;
+  background: #0077cc;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #005fa3;
+}
+
+#animatedBox {
+  width: 100px;
+  height: 100px;
+  margin: 20px auto;
+  background: coral;
+  border-radius: 8px;
+  transition: transform 0.5s ease;
+}
+
+/* Keyframe animation */
+@keyframes bounce {
+  0%   { transform: translateY(0); }
+  25%  { transform: translateY(-50px); }
+  50%  { transform: translateY(0); }
+  75%  { transform: translateY(-25px); }
+  100% { transform: translateY(0); }
+}
+
+.animate {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+
+
+script.js
+// =============================
+// Demonstrating Scope, Parameters, Return Values
+// =============================
+
+// Function to calculate sum of two numbers
+function addNumbers(a, b) {
+  // local scope variables
+  let result = a + b;
+  return result; // returning the sum
+}
+
+// Event handling for sum button
+document.getElementById("sumBtn").addEventListener("click", function() {
+  let n1 = parseFloat(document.getElementById("num1").value) || 0;
+  let n2 = parseFloat(document.getElementById("num2").value) || 0;
+
+  let total = addNumbers(n1, n2); // function call with parameters
+  document.getElementById("sumResult").innerText = "Result: " + total;
+});
+
+// =============================
+// Demonstrating Animation Trigger
+// =============================
+
+let animatedBox = document.getElementById("animatedBox");
+let animateBtn = document.getElementById("animateBtn");
+let isAnimating = false;
+
+// Toggle animation on button click
+animateBtn.addEventListener("click", function() {
+  if (isAnimating) {
+    animatedBox.classList.remove("animate");
+    animateBtn.innerText = "Start Animation";
+  } else {
+    animatedBox.classList.add("animate");
+    animateBtn.innerText = "Stop Animation";
+  }
+  isAnimating = !isAnimating;
+});
+
